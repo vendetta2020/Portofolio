@@ -65,15 +65,48 @@ export function Navbar() {
       </div>
 
       {/* 
-        2. Center Anchor: Floating Code Pill [<> PROJECTS]
-        Dead-center in viewport, jumps directly to project showcase (hidden on mobile to prevent navbar collision)
+        2. Center Anchor: Quick Jump Pills [EXPERIENCE] & [PROJECTS]
       */}
-      <div className="pointer-events-auto absolute left-1/2 -translate-x-1/2 hidden sm:flex">
+      <div className="pointer-events-auto absolute left-1/2 -translate-x-1/2 hidden sm:flex items-center gap-2">
+        <a
+          href="/#experience"
+          onClick={handleNavClick}
+          className="pixel-btn bg-white hover:bg-[#fef08a] text-[#0a0a0f] px-3 py-1.5 sm:px-3.5 sm:py-2 inline-flex items-center justify-center gap-1.5"
+          title="View Work Experience"
+          aria-label="View Work Experience"
+        >
+          {/* Pixel Briefcase Icon */}
+          <svg
+            width="14"
+            height="13"
+            viewBox="0 0 16 14"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            style={{ shapeRendering: "crispEdges" }}
+            aria-hidden="true"
+            className="shrink-0 -translate-y-[1px]"
+          >
+            <rect x="5" y="1" width="6" height="2" fill="#0A0A0F" />
+            <rect x="5" y="3" width="2" height="1" fill="#0A0A0F" />
+            <rect x="9" y="3" width="2" height="1" fill="#0A0A0F" />
+            <rect x="1" y="4" width="14" height="9" fill="#0A0A0F" />
+            <rect x="2" y="7" width="12" height="1" fill="#FFFFFF" />
+            <rect x="7" y="7" width="2" height="2" fill="#FFFFFF" />
+          </svg>
+
+          <span
+            className="text-[10px] font-bold tracking-wider uppercase text-[#0a0a0f] leading-none"
+            style={{ fontFamily: "var(--font-pixel-arcade)" }}
+          >
+            EXPERIENCE
+          </span>
+        </a>
+
         <a
           href="/#karya"
           onClick={handleNavClick}
           className="pixel-btn bg-white hover:bg-[#fef08a] text-[#0a0a0f] px-3 py-1.5 sm:px-3.5 sm:py-2 inline-flex items-center justify-center gap-1.5"
-          title="View Projects / Quests"
+          title="View Projects / Case Studies"
           aria-label="View Projects and Case Studies"
         >
           {/* Pixel Code Diamond <> Icon */}

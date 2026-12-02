@@ -1,8 +1,9 @@
 import { BackgroundLayer } from "@/components/background-layer";
 import { Navbar } from "@/components/navbar";
 import { PixelHero } from "@/components/pixel-hero";
-import { HeroDiagram } from "@/components/hero-diagram";
+import { ExperienceSection } from "@/components/experience-section";
 import { HorizontalKarya } from "@/components/horizontal-karya";
+import { HeroDiagram } from "@/components/hero-diagram";
 import { Footer } from "@/components/footer";
 import { PixelDitherLoader } from "@/components/pixel-dither-loader";
 import { projects } from "@/lib/projects";
@@ -10,7 +11,7 @@ import { projects } from "@/lib/projects";
 export default function Home() {
   return (
     <div className="relative min-h-screen w-full flex flex-col bg-transparent">
-      {/* 1-Bit Pixel Dither Avatar Loader (Inspired by Hulusi Tunç) */}
+      {/* Fast 1-Bit Pixel Dither Avatar Loader (Click or Esc to skip) */}
       <PixelDitherLoader />
 
       {/* Global Background Sunset Pixel Sky Layer */}
@@ -21,19 +22,25 @@ export default function Home() {
         {/* Navigation */}
         <Navbar />
 
-        {/* Hero Section */}
+        {/* Main Content */}
         <main className="flex-1">
-          {/* 16-Bit Pixel Hero (3D Extruded Title, Floating Mascot & Mission Dialog) */}
+          {/* 16-Bit Pixel Hero & System Properties Summary */}
           <PixelHero />
 
-          {/* Interactive Backend Architecture Diagram */}
-          <section id="arsitektur" className="py-6 sm:py-10 px-4 sm:px-6 max-w-6xl mx-auto w-full">
-            <HeroDiagram />
-          </section>
+          {/* 01 // Work Experience (Jepreto & Bethsaida), Education & Skills */}
+          <ExperienceSection />
 
-          {/* Karya (Horizontal Sticky Roll Showcase) */}
+          {/* 02 // Selected Projects & Case Studies (Horizontal Sticky Roll Showcase) */}
           <section id="karya" className="w-full">
             <HorizontalKarya projects={projects} />
+          </section>
+
+          {/* 03 // Interactive System Architecture Diagram */}
+          <section
+            id="arsitektur"
+            className="py-8 sm:py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full"
+          >
+            <HeroDiagram />
           </section>
         </main>
 

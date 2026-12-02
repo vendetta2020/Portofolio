@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { siteConfig } from "@/lib/site";
 import { pixelAudio } from "@/lib/pixel-audio";
 
-type TabKey = "profile" | "brewpos" | "gateway" | "stack";
+type TabKey = "profile" | "jepreto" | "brewpos" | "gateway";
 
 /* =========================================================================
    AUTHENTIC 16-BIT PIXEL ART ICONS (Zero Emojis, Crisp Pixel Grid Alignment)
@@ -364,7 +364,22 @@ export function PixelDialogBox() {
             <span className="leading-none">Profile<span className="hidden xs:inline">.txt</span></span>
           </button>
 
-          {/* Tab 2: BrewPOS */}
+          {/* Tab 2: Jepreto Experience */}
+          <button
+            type="button"
+            onClick={() => handleTabChange("jepreto")}
+            className={`flex-1 sm:flex-none px-1 sm:px-4 py-1.5 sm:py-2 text-[8px] sm:text-[11.5px] font-bold tracking-tight sm:tracking-wider uppercase inline-flex items-center justify-center gap-1 sm:gap-2 border-t-2 border-x-2 border-[#0A0A0F] cursor-pointer transition-all whitespace-nowrap ${
+              activeTab === "jepreto"
+                ? "bg-white text-[#0A0A0F] -mb-[2px] pb-2 sm:pb-2.5 z-10 shadow-[0_-2px_0px_#0A0A0F]"
+                : "bg-[#ECE9D8] text-[#475569] hover:bg-[#FEF08A] hover:text-[#0A0A0F]"
+            }`}
+            style={{ fontFamily: "var(--font-pixel-arcade)" }}
+          >
+            <IconPixelBolt className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 -translate-y-[1px] shrink-0" />
+            <span className="leading-none">Jepreto<span className="hidden xs:inline">.sys</span></span>
+          </button>
+
+          {/* Tab 3: BrewPOS */}
           <button
             type="button"
             onClick={() => handleTabChange("brewpos")}
@@ -379,7 +394,7 @@ export function PixelDialogBox() {
             <span className="leading-none">BrewPOS<span className="hidden xs:inline">.exe</span></span>
           </button>
 
-          {/* Tab 3: Payment Gateway */}
+          {/* Tab 4: Payment Gateway */}
           <button
             type="button"
             onClick={() => handleTabChange("gateway")}
@@ -392,21 +407,6 @@ export function PixelDialogBox() {
           >
             <IconPixelCard className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 -translate-y-[1px] shrink-0" />
             <span className="leading-none">Gateway<span className="hidden xs:inline">.exe</span></span>
-          </button>
-
-          {/* Tab 4: Tech Stack */}
-          <button
-            type="button"
-            onClick={() => handleTabChange("stack")}
-            className={`flex-1 sm:flex-none px-1 sm:px-4 py-1.5 sm:py-2 text-[8px] sm:text-[11.5px] font-bold tracking-tight sm:tracking-wider uppercase inline-flex items-center justify-center gap-1 sm:gap-2 border-t-2 border-x-2 border-[#0A0A0F] cursor-pointer transition-all whitespace-nowrap ${
-              activeTab === "stack"
-                ? "bg-white text-[#0A0A0F] -mb-[2px] pb-2 sm:pb-2.5 z-10 shadow-[0_-2px_0px_#0A0A0F]"
-                : "bg-[#ECE9D8] text-[#475569] hover:bg-[#FEF08A] hover:text-[#0A0A0F]"
-            }`}
-            style={{ fontFamily: "var(--font-pixel-arcade)" }}
-          >
-            <IconPixelBolt className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 -translate-y-[1px] shrink-0" />
-            <span className="leading-none">Stack<span className="hidden xs:inline">.ini</span></span>
           </button>
         </div>
 
@@ -435,7 +435,7 @@ export function PixelDialogBox() {
               </div>
 
               <p className="font-mono text-[12.5px] sm:text-[13.5px] text-[#334155] leading-relaxed">
-                Backend &amp; Fullstack Engineer focused on building resilient web software, concurrency-safe database architectures, and automated financial transaction pipelines. Proven track record eliminating race conditions and testing critical paths thoroughly.
+                {siteConfig.about}
               </p>
 
               <div className="pt-2.5 border-t border-dashed border-[#0A0A0F]/15 flex items-center justify-between font-mono text-[11px]">
@@ -469,7 +469,47 @@ export function PixelDialogBox() {
             </div>
           )}
 
-          {/* TAB 2: BREWPOS */}
+          {/* TAB 2: JEPRETO EXPERIENCE */}
+          {activeTab === "jepreto" && (
+            <div className="space-y-3 text-left animate-fadeIn">
+              <div className="pb-2 border-b border-[#0A0A0F]/15">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <IconPixelBolt className="w-4 h-4 shrink-0 -translate-y-[1px]" />
+                    <h3
+                      className="text-[13px] sm:text-[15px] font-bold text-[#0A0A0F] uppercase tracking-wide leading-none"
+                      style={{ fontFamily: "var(--font-pixel-arcade)" }}
+                    >
+                      PT Jepret Sana Sini (Jepreto)
+                    </h3>
+                  </div>
+                  <p className="font-mono text-[11px] sm:text-[12px] text-[#047857] font-bold mt-1 ml-6">
+                    Software Engineer (Project Based) &bull; Jun 2025 – Oct 2026
+                  </p>
+                </div>
+              </div>
+
+              <p className="font-mono text-[12.5px] sm:text-[13.5px] text-[#334155] leading-relaxed">
+                Contributor to <strong className="text-[#0A0A0F]">Jepreto.com</strong> (1–2M monthly visits) &amp; device licensing platform serving <strong className="text-[#0A0A0F]">200+ photobooth businesses</strong>. Integrated Doku SNAP B2B &amp; Duitku fallback, real-time queue system, creator template ecosystem, and internal HRIS tools.
+              </p>
+
+              <div className="pt-2.5 border-t border-dashed border-[#0A0A0F]/15 flex items-center justify-between font-mono text-[11px]">
+                <span className="text-[#059669] font-bold">
+                  Next.js &bull; TypeScript &bull; Prisma &bull; MySQL &bull; Redis
+                </span>
+                <a
+                  href="#experience"
+                  onClick={handleBtnClick}
+                  className="font-bold text-[#2563EB] hover:underline inline-flex items-center gap-1.5"
+                >
+                  <span>Full Experience</span>
+                  <IconPixelDownArrow className="w-2.5 h-2.5 text-[#2563EB] -translate-y-[0.5px]" />
+                </a>
+              </div>
+            </div>
+          )}
+
+          {/* TAB 3: BREWPOS */}
           {activeTab === "brewpos" && (
             <div className="space-y-3 text-left animate-fadeIn">
               <div className="pb-2 border-b border-[#0A0A0F]/15">
@@ -522,7 +562,7 @@ export function PixelDialogBox() {
             </div>
           )}
 
-          {/* TAB 3: PAYMENT GATEWAY */}
+          {/* TAB 4: PAYMENT GATEWAY */}
           {activeTab === "gateway" && (
             <div className="space-y-3 text-left animate-fadeIn">
               <div className="pb-2 border-b border-[#0A0A0F]/15">
@@ -575,55 +615,6 @@ export function PixelDialogBox() {
             </div>
           )}
 
-          {/* TAB 4: TECH STACK */}
-          {activeTab === "stack" && (
-            <div className="space-y-3 text-left animate-fadeIn">
-              <div className="pb-2 border-b border-[#0A0A0F]/15">
-                <div className="flex items-center gap-2">
-                  <IconPixelBolt className="w-4 h-4 shrink-0 -translate-y-[1px]" />
-                  <h3
-                    className="text-[13px] sm:text-[15px] font-bold text-[#0A0A0F] uppercase tracking-wide leading-none"
-                    style={{ fontFamily: "var(--font-pixel-arcade)" }}
-                  >
-                    Core Production Stack &amp; Tooling
-                  </h3>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 font-mono text-[11.5px] text-[#334155]">
-                <div className="p-2 bg-[#F8FAFC] border border-[#0A0A0F]">
-                  <strong className="block text-[#0A0A0F] text-[10.5px] uppercase font-bold">Backend</strong>
-                  <span>Laravel 11, NestJS, Node.js, Express</span>
-                </div>
-                <div className="p-2 bg-[#F8FAFC] border border-[#0A0A0F]">
-                  <strong className="block text-[#0A0A0F] text-[10.5px] uppercase font-bold">Databases</strong>
-                  <span>PostgreSQL, MySQL 8, Redis, TypeORM</span>
-                </div>
-                <div className="p-2 bg-[#F8FAFC] border border-[#0A0A0F]">
-                  <strong className="block text-[#0A0A0F] text-[10.5px] uppercase font-bold">Frontend</strong>
-                  <span>Next.js App Router, Livewire 3, Alpine.js</span>
-                </div>
-                <div className="p-2 bg-[#F8FAFC] border border-[#0A0A0F]">
-                  <strong className="block text-[#0A0A0F] text-[10.5px] uppercase font-bold">DevOps</strong>
-                  <span>Docker, Git, CI/CD, Linux CLI</span>
-                </div>
-              </div>
-
-              <div className="pt-2.5 border-t border-dashed border-[#0A0A0F]/15 flex items-center justify-between font-mono text-[11px]">
-                <span className="text-[#059669] font-bold">
-                  Zero Runtime Dependencies in SFX &bull; Canvas Bayer Dither
-                </span>
-                <a
-                  href="#arsitektur"
-                  onClick={handleBtnClick}
-                  className="font-bold text-[#2563EB] hover:underline inline-flex items-center gap-1.5"
-                >
-                  <span>View Interactive Architecture</span>
-                  <IconPixelDownArrow className="w-2.5 h-2.5 text-[#2563EB] -translate-y-[0.5px]" />
-                </a>
-              </div>
-            </div>
-          )}
         </div>
 
         {/* 
@@ -631,25 +622,25 @@ export function PixelDialogBox() {
           Each button has its pixel art logo and text perfectly centered both vertically & horizontally
         */}
         <div className="bg-[#ECE9D8] px-4 py-3 border-t-2 border-[#0A0A0F] flex flex-wrap items-center justify-center sm:justify-end gap-2.5">
-          {/* Button 1: VIEW WORK */}
+          {/* Button 1: EXPERIENCE */}
           <a
-            href="#karya"
+            href="#experience"
             onClick={handleBtnClick}
             className="pixel-btn bg-[#FEF08A] hover:bg-[#FACC15] text-[#0A0A0F] px-4 py-2 text-[10.5px] font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2"
           >
             <IconPixelFolder className="w-3.5 h-3.5 text-[#0A0A0F] -translate-y-[1.5px]" />
-            <span className="leading-none">VIEW WORK</span>
+            <span className="leading-none">EXPERIENCE</span>
             <IconPixelDownArrow className="w-2.5 h-2.5 text-[#0A0A0F] -translate-y-[1.5px]" />
           </a>
 
-          {/* Button 2: ARCHITECTURE */}
+          {/* Button 2: PROJECTS */}
           <a
-            href="#arsitektur"
+            href="#karya"
             onClick={handleBtnClick}
             className="pixel-btn bg-white hover:bg-[#FEF08A] text-[#0A0A0F] px-4 py-2 text-[10.5px] font-bold tracking-wider uppercase inline-flex items-center justify-center gap-2"
           >
             <IconPixelArchitecture className="w-3.5 h-3.5 text-[#0A0A0F] -translate-y-[1.5px]" />
-            <span className="leading-none">ARCHITECTURE</span>
+            <span className="leading-none">PROJECTS</span>
             <IconPixelDownArrow className="w-2.5 h-2.5 text-[#0A0A0F] -translate-y-[1.5px]" />
           </a>
 

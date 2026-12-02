@@ -65,8 +65,8 @@ export function PixelDitherLoader() {
 
     let animFrameId: number;
     let startTime: number | null = null;
-    const totalDuration = 3200; // 3.2s to reach 100% (smooth, deliberate assembly)
-    const holdDuration = 450; // 450ms hold at 100% before explosive detonation
+    const totalDuration = 850; // Fast 0.85s assembly so recruiters aren't delayed
+    const holdDuration = 150; // Brief 150ms hold before scatter
     let hasPlayedChime = false;
     let lastReportedPct = -1;
 
@@ -132,7 +132,7 @@ export function PixelDitherLoader() {
         // Let the explosion visibly shoot across the screen for 480ms before starting crossfade
         setTimeout(() => {
           finishBoot();
-        }, 480);
+        }, 220);
       }
 
       // Elapsed scatter time in seconds (0.0 to ~1.2s)
