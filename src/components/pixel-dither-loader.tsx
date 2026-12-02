@@ -22,6 +22,9 @@ export function PixelDitherLoader() {
       if (typeof window !== "undefined") {
         try {
           sessionStorage.setItem("afif_dither_booted", "true");
+          // Mark the document so the overlay stays hidden on later
+          // client-side navigations back to the home page.
+          document.documentElement.classList.add("dither-skip");
         } catch {
           // Silently ignore storage issues
         }
@@ -41,10 +44,23 @@ export function PixelDitherLoader() {
     if (typeof window === "undefined") return;
 
     // 1. Check if user already saw the loader in this session or prefers reduced motion
+    let hasBooted = false;
+    try {
+      hasBooted = sessionStorage.getItem("afif_dither_booted") === "true";
+    } catch {
+      // Silently ignore storage issues
+    }
+
+    // ?boot=1 explicitly replays the intro, anything else skips it once booted
+    const forceReplay =
+      new URLSearchParams(window.location.search).get("boot") === "1";
+
     const isSkipped =
-      document.documentElement.classList.contains("dither-skip") ||
-      (window.matchMedia &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+      !forceReplay &&
+      (hasBooted ||
+        document.documentElement.classList.contains("dither-skip") ||
+        (window.matchMedia &&
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches));
 
     if (isSkipped) {
       setIsDismissed(true);

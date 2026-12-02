@@ -69,8 +69,9 @@ export default function RootLayout({
               (function() {
                 try {
                   var isDev = ${isDev ? "true" : "false"};
-                  var forceReplay = window.location.search.indexOf("boot=1") !== -1;
-                  var forceSkip = window.location.search.indexOf("noboot=1") !== -1;
+                  var params = new URLSearchParams(window.location.search);
+                  var forceReplay = params.get("boot") === "1";
+                  var forceSkip = params.get("noboot") === "1";
                   var hasBooted = sessionStorage.getItem("afif_dither_booted") || sessionStorage.getItem("afif_bios_booted");
                   var prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
                   
